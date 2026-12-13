@@ -2,7 +2,7 @@ import cors from  'cors'
 import dotenv from 'dotenv'
 import express from 'express'
 import connectDb from './config/db.js'
-
+import authRoutes from "./routes/authRoutes.js";
 
 dotenv.config()
 connectDb()
@@ -21,6 +21,8 @@ app.use(
 
 app.use(express.json())
 
+
+app.get('/api/auth',authRoutes)
 
 app.get('/api/health', (_req, res) => {
     res.json({ ok: true, service: 'Book API' });
